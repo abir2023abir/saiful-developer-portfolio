@@ -19,16 +19,16 @@ export default function HeroNav({
 
   return (
     <motion.header
-      className="absolute inset-x-0 top-0 z-40 px-6 pt-6 text-white sm:px-10 sm:pt-8"
+      className="absolute inset-x-0 top-0 z-40 px-6 pt-5 text-white sm:px-10 sm:pt-6"
       initial={{ opacity: 0, y: -20 }}
       animate={ready ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.7, delay: 0.1 }}
     >
-      <div className="flex items-center justify-between lg:flex-col lg:justify-center lg:gap-6">
+      <div className="flex items-center justify-between lg:flex-col lg:justify-center lg:gap-4">
         <Link
           href="/"
           aria-label={`${name}, home`}
-          className="font-wordmark text-[2rem] font-bold lowercase leading-none lg:text-[2.6rem]"
+          className="font-wordmark whitespace-nowrap text-xl font-bold uppercase leading-none tracking-[-0.01em] lg:text-[1.9rem]"
         >
           {name}
         </Link>

@@ -87,6 +87,13 @@ export default function Hero({
   const [paused, setPaused] = useState(false);
   const show = ready ? { opacity: 1, y: 0 } : {};
 
+  // Two even lines, "Full Stack" over "Web Developer", never split mid-phrase.
+  const words = site.role.trim().split(/\s+/);
+  const half = Math.floor(words.length / 2);
+  const headline = [words.slice(0, half), words.slice(half)]
+    .map((line) => line.join(" "))
+    .filter(Boolean);
+
   const section = useRef<HTMLElement>(null);
   const portrait = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -151,7 +158,7 @@ export default function Hero({
 
       <motion.div
         style={{ y: headlineY }}
-        className="pointer-events-none absolute inset-x-6 top-[6.2rem] z-30 text-white sm:inset-x-10 sm:top-[8.5rem] lg:top-[25svh]"
+        className="pointer-events-none absolute inset-x-6 top-[6.2rem] z-30 text-white sm:inset-x-10 sm:top-[8.5rem] lg:top-[27svh]"
       >
         <motion.h1
           className="font-hero hero-headline"
@@ -160,7 +167,12 @@ export default function Hero({
           transition={{ duration: 1.1, delay: 0.3, ease: EASE }}
         >
           <span className="sr-only">{site.name}, </span>
-          {site.role}.
+          {headline.map((line, i) => (
+            <span key={i} className="block">
+              {line}
+              {i < headline.length - 1 ? " " : "."}
+            </span>
+          ))}
         </motion.h1>
 
         <motion.div

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Antonio, Archivo, Host_Grotesk, Inter_Tight } from "next/font/google";
+import { Archivo, Host_Grotesk, Inter_Tight, Unbounded } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
@@ -23,10 +23,10 @@ const interTight = Inter_Tight({
   variable: "--font-inter-tight",
 });
 
-const antonio = Antonio({
+const unbounded = Unbounded({
   subsets: ["latin"],
   weight: "700",
-  variable: "--font-antonio",
+  variable: "--font-unbounded",
 });
 
 const hostGrotesk = Host_Grotesk({
@@ -80,7 +80,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${interTight.variable} ${antonio.variable} ${hostGrotesk.variable}`}
+      className={`${archivo.variable} ${interTight.variable} ${unbounded.variable} ${hostGrotesk.variable}`}
     >
       <body>
         <a href="#main" className="skip-link">
