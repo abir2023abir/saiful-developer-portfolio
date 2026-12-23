@@ -13,7 +13,7 @@ export default async function PageShell({
 
   return (
     <>
-      <Nav links={navLinks(content)} name={content.site.name} variant="solid" />
+      <Nav links={navLinks(content)} name={content.site.name} />
       <main id="main" className="min-h-[60svh]">
         {children}
       </main>

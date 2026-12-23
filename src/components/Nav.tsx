@@ -10,42 +10,21 @@ export type NavLink = { label: string; href: string; count?: string };
 export default function Nav({
   links,
   name,
-  ready = true,
-  variant = "overlay",
 }: {
   links: NavLink[];
   name: string;
-  ready?: boolean;
-  variant?: "overlay" | "solid";
 }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const overlay = variant === "overlay";
-
-  const tone = overlay
-    ? {
-        text: "text-white",
-        dim: "text-white",
-        faint: "text-white/50",
-        rule: "border-white/20",
-        bar: "bg-white",
-      }
-    : {
-        text: "text-ink",
-        dim: "text-black/70",
-        faint: "text-black/55",
-        rule: "border-black/10",
-        bar: "bg-ink",
-      };
 
   return (
     <motion.header
-      className={`${overlay ? "absolute" : "sticky border-b border-black/10 bg-paper/85 backdrop-blur"} inset-x-0 top-0 z-40 px-6 py-6 sm:px-10 ${overlay ? "sm:py-8" : "sm:py-5"}`}
+      className="sticky inset-x-0 top-0 z-40 border-b border-black/10 bg-paper/85 px-6 py-6 backdrop-blur sm:px-10 sm:py-5"
       initial={{ opacity: 0, y: -20 }}
-      animate={ready ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, delay: overlay ? 0.1 : 0 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7 }}
     >
-      <div className={`flex items-center justify-between ${tone.text}`}>
+      <div className="flex items-center justify-between text-ink">
         <Link
           href="/"
           className="font-display text-lg font-bold tracking-tight"
@@ -62,16 +41,16 @@ export default function Nav({
               <Link
                 key={l.label}
                 href={l.href}
-                className={`group relative text-sm transition-colors ${active ? tone.text : tone.dim} hover:${tone.text}`}
+                className={`group relative text-sm transition-colors ${active ? "text-ink" : "text-black/70"} hover:text-ink`}
               >
                 {l.label}
                 {l.count && (
-                  <sup className={`ml-1 text-[0.65em] ${tone.faint}`}>
+                  <sup className="ml-1 text-[0.65em] text-black/55">
                     ({l.count})
                   </sup>
                 )}
                 <span
-                  className={`absolute -bottom-1 left-0 h-px ${tone.bar} transition-all duration-300 ${
+                  className={`absolute -bottom-1 left-0 h-px bg-ink transition-all duration-300 ${
                     active ? "w-full" : "w-0 group-hover:w-full"
                   }`}
                 />
@@ -88,16 +67,16 @@ export default function Nav({
           className="flex h-9 w-9 flex-col items-end justify-center gap-[6px] lg:hidden"
         >
           <span
-            className={`block h-[2px] ${tone.bar} transition-all ${open ? "w-6 translate-y-[4px] rotate-45" : "w-7"}`}
+            className={`block h-[2px] bg-ink transition-all ${open ? "w-6 translate-y-[4px] rotate-45" : "w-7"}`}
           />
           <span
-            className={`block h-[2px] ${tone.bar} transition-all ${open ? "w-6 -translate-y-[4px] -rotate-45" : "w-5"}`}
+            className={`block h-[2px] bg-ink transition-all ${open ? "w-6 -translate-y-[4px] -rotate-45" : "w-5"}`}
           />
         </button>
 
         <div className="hidden lg:block" aria-hidden>
-          <span className={`block h-[2px] w-7 ${tone.bar}`} />
-          <span className={`mt-[6px] block h-[2px] w-7 ${tone.bar}`} />
+          <span className="block h-[2px] w-7 bg-ink" />
+          <span className="mt-[6px] block h-[2px] w-7 bg-ink" />
         </div>
       </div>
 
@@ -105,14 +84,14 @@ export default function Nav({
         <motion.nav
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
-          className={`mt-6 flex flex-col gap-4 overflow-hidden border-t ${tone.rule} pt-6 lg:hidden`}
+          className="mt-6 flex flex-col gap-4 overflow-hidden border-t border-black/10 pt-6 lg:hidden"
         >
           {links.map((l) => (
             <Link
               key={l.label}
               href={l.href}
               onClick={() => setOpen(false)}
-              className={`display text-3xl ${tone.text}`}
+              className="display text-3xl text-ink"
             >
               {l.label}
             </Link>

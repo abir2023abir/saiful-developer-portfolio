@@ -211,7 +211,7 @@ export default function ProjectForm({ project }: { project?: Project }) {
         <span className="text-sm">
           <span className="font-semibold">Feature in the hero</span>
           <span className="ml-2 text-black/55">
-            shown in the floating card on the home page
+            goes first in the turning ring on the home page
           </span>
         </span>
       </label>
