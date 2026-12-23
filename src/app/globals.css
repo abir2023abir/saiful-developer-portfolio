@@ -17,6 +17,9 @@
 
   --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   --font-sans: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
+  /* Home hero only: a wide face for the name, a neutral one for the line. */
+  --font-wordmark: var(--font-unbounded), "Arial Black", sans-serif;
+  --font-hero: var(--font-host-grotesk), "Helvetica Neue", Arial, sans-serif;
 }
 
 :root {
@@ -59,6 +62,47 @@ body {
   background-size: 25% 25%;
 }
 
+/* Home hero: black on the text side, warming to maroon behind the head so dark
+   hair still reads against it, and back to black at the floor. The grain keeps
+   the long dark blend from showing bands. */
+.hero-ground {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(to top, #050202 2%, rgb(5 2 2 / 0) 32%),
+    radial-gradient(ellipse 46% 62% at 74% 40%, #74291c 0%, rgb(92 30 21 / 0) 100%),
+    linear-gradient(112deg, #040202 0%, #0c0504 34%, #30100c 66%, #4f1b14 100%);
+}
+@media (max-width: 1023px) {
+  .hero-ground {
+    background:
+      linear-gradient(to top, #050202 3%, rgb(5 2 2 / 0) 30%),
+      radial-gradient(ellipse 85% 38% at 55% 62%, #74291c 0%, rgb(92 30 21 / 0) 100%),
+      linear-gradient(165deg, #040202 0%, #120605 35%, #3a130e 100%);
+  }
+}
+
+.hero-headline {
+  font-size: min(11vw, 4.4rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+@media (min-width: 1024px) {
+  .hero-headline { font-size: min(5.3vw, 12.5svh); }
+}
+
+/* The photo stops at the collar. Fading the last of it into the floor hides
+   the straight edge. */
+.portrait-fade {
+  mask-image: linear-gradient(to top, transparent 0, #000 16%);
+}
+
+@keyframes tape {
+  to { transform: translateX(-50%); }
+}
+.tape { animation: tape 60s linear infinite; }
+
 /* The asterisk in every section label turns slowly, so a quiet page still has
    one thing alive on it. */
 @keyframes spin-slow {
@@ -75,6 +119,8 @@ body {
   /* Scroll-linked image drift. Done here rather than in a `useReducedMotion`
      branch so server and client render the same element. */
   .parallax { transform: none !important; }
+  /* Slowed, not stopped, like the tech strip; the hero has a pause button. */
+  .tape { animation-duration: 140s; }
   /* The tech strip under the hero keeps moving — the owner asked for it — but
      it stops reacting to scroll velocity. That lives in VelocityMarquee. */
 }
@@ -93,7 +139,8 @@ body {
 }
 
 .bg-ink :focus-visible,
-.bg-brand :focus-visible {
+.bg-brand :focus-visible,
+.hero-ground :focus-visible {
   outline-color: #fff;
 }
 

@@ -1,8 +1,8 @@
 # Saiful Islam — Portfolio
 
-A full-stack developer portfolio with an admin panel behind it. Orange hero with a cut-out
-portrait breaking across a ghosted wordmark, an Apple-style `hello` entrance, animated
-project cards, per-project case studies, and a contact form whose messages land in the admin.
+A full-stack developer portfolio with an admin panel behind it. Black and maroon hero with a
+ring of project cards turning around the cut-out portrait, an Apple-style `hello` entrance,
+animated project cards, per-project case studies, and a contact form whose messages land in the admin.
 
 Ten projects, eight with real screenshots. Full metadata, OG cards, sitemap, robots and
 JSON-LD. Audited to WCAG AA.
@@ -42,7 +42,7 @@ From the panel you can edit everything the public site shows:
 
 | Page | What it controls |
 | --- | --- |
-| **Projects** | Add, edit, reorder and delete projects — title, slug, category, year, summary, stack, preview image (upload or path), live and repo links, the problem/approach/result case study, and which one is featured in the hero. |
+| **Projects** | Add, edit, reorder and delete projects — title, slug, category, year, summary, stack, preview image (upload or path), live and repo links, the problem/approach/result case study, and which ones lead the ring in the hero. |
 | **Site & profile** | Name, role, email, location, hero tagline, about heading and paragraph, the tech marquee, and the Upwork, GitHub and LinkedIn links. Also the two stat cards and the testimonial. |
 | **Services** | The six service rows, add and remove. |
 | **Messages** | Everything sent through the contact form, with read/unread and delete. |
@@ -58,10 +58,16 @@ Saving writes `content/site.json` and revalidates the site, so changes are live 
 | `src/lib/auth.ts` | scrypt password check and the signed session cookie. |
 | `src/app/admin/actions.ts` | Every server action. Each one calls `requireAdmin()` first. |
 | `src/components/Preloader.tsx` | The 0→100 counter and the cursive `hello`, drawn with `pathLength` + `strokeDashoffset`. |
+| `src/lib/orbit-ring.ts` | The hero's card ring: a small WebGL2 renderer, no 3D library. |
+| `src/components/OrbitRing.tsx` | Its motion: spin, scroll boost, drag, hover and click. |
 | `src/components/ProjectCard.tsx` | The tilt, sheen and lift on the project cards. |
 | `src/app/globals.css` | Brand tokens, the `.display` type style, the grid overlay. |
 
 ## The portrait
+
+The home hero uses `public/images/hero-cutout.webp`, made by `scripts/key-portrait-dark.js` for
+a dark ground. The notes below are about the older cut-out, which only holds up over orange:
+it still carries studio orange inside the glasses and the loops of hair.
 
 `public/images/hero-portrait.png` is a transparent cut-out generated from the studio JPEG
 (`herosectionperson.png`), which has a flat orange background and a wordmark baked into it.
